@@ -23,7 +23,6 @@ export function TodoList() {
 
   // 파생 상태
   // - remaining: 미완료 항목 수를 메모이제이션하여 불필요한 연산을 줄입니다.
-  const remaining = todos.filter((todo) => !todo.completed).length;
   // 이벤트 핸들러
   // - addTodo: 입력값을 트림하여 비어있지 않을 때 새로운 항목을 생성
   // - toggleTodo: 특정 ID의 완료 상태를 토글
@@ -61,7 +60,7 @@ export function TodoList() {
           <AddButton onClick={onSubmit}>추가</AddButton>
         </Wrapper>
 
-        <Remaining aria-live="polite">남은 항목: {remaining}</Remaining>
+        <Remaining aria-live="polite"></Remaining>
 
         <List aria-label="todo-list">
           {todos.map((todo) => (

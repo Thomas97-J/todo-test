@@ -16,9 +16,11 @@ describe("TodoList", () => {
     render(<TodoList />);
 
     // queryBy*: 요소가 없을 경우 예외를 던지지 않고 null을 반환 → 부재 검사에 적합
+    // 리스트 아이템이 존재하지 않아야 한다.
     expect(screen.queryByRole("listitem")).toBeNull();
 
     // getBy*: 요소가 없으면 예외를 던짐 → 반드시 존재해야 하는 UI 검증에 적합
+    // 반드시 남은 항목: 0이라는 텍스트가 존재해야 한다.
     expect(screen.getByText(/남은 항목: 0/)).toBeInTheDocument();
   });
 
