@@ -9,9 +9,7 @@ export type Todo = {
 
 const STORAGE_KEY = "todos";
 
-function saveTodos(todos: Todo[]) {
-  window.localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
-}
+function saveTodos(todos: Todo[]) {}
 
 export function TodoList() {
   const [todos, setTodos] = useState<Todo[]>([]);
