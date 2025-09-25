@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import styled from "styled-components";
 
 export type Todo = {
@@ -14,10 +14,6 @@ function saveTodos(todos: Todo[]) {}
 export function TodoList() {
   const [todos, setTodos] = useState<Todo[]>([]);
   const [text, setText] = useState("");
-
-  useEffect(() => {
-    saveTodos(todos);
-  }, [todos]);
 
   // 이벤트 핸들러
   // - addTodo: 입력값을 트림하여 비어있지 않을 때 새로운 항목을 생성
